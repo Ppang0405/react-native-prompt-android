@@ -32,4 +32,17 @@ public class RNPromptPackage implements ReactPackage {
     public List<ViewManager> createViewManagers(ReactApplicationContext reactContext) {
         return Collections.emptyList();
     }
+
+    /**
+     * Check if the new architecture is enabled
+     */
+    public static boolean isNewArchitectureEnabled(ReactApplicationContext reactContext) {
+        try {
+            // Try to detect if the new architecture is enabled
+            Class<?> turboReactPackageClass = Class.forName("com.facebook.react.TurboReactPackage");
+            return turboReactPackageClass != null;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
 }

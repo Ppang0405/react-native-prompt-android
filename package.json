@@ -1,6 +1,6 @@
 {
     "name": "react-native-prompt-android",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Polyfill for Alert.prompt on Android",
     "repository": {
         "type": "git",
@@ -13,14 +13,27 @@
         "prompt",
         "Alert",
         "ios",
-        "android"
+        "android",
+        "turbo-module",
+        "new-architecture",
+        "fabric"
     ],
     "scripts": {
-        "lint": "eslint ./"
+        "lint": "eslint ./",
+        "prepare": "node scripts/prepare.js"
     },
     "devDependencies": {
         "babel-eslint": "^6.1.2",
         "eslint": "^2.13.1",
         "eslint-plugin-react": "^4.3.0"
+    },
+    "react-native": ">=0.71.0",
+    "codegenConfig": {
+        "name": "RNPromptAndroidSpec",
+        "type": "modules",
+        "jsSrcsDir": "src/specs",
+        "android": {
+            "javaPackageName": "im.shimo.react.prompt"
+        }
     }
 }

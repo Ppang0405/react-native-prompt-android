@@ -1,5 +1,6 @@
-rootProject.name = 'PromptAndroid'
-
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'Example'
 include ':app'
-include ':react-native-prompt'
-project(':react-native-prompt').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-prompt-android/android')
+includeBuild('../node_modules/@react-native/gradle-plugin')

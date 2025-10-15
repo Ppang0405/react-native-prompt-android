@@ -237,6 +237,13 @@ public class RNPromptModule extends ReactContextBaseJavaModule implements Lifecy
         return CONSTANTS;
     }
 
+    /**
+     * Check if this module is running under the new architecture
+     */
+    public boolean isNewArchitecture() {
+        return RNPromptPackage.isNewArchitectureEnabled(getReactApplicationContext());
+    }
+
     private
     @Nullable
     FragmentManagerHelper getFragmentManagerHelper() {
